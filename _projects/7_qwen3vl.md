@@ -26,12 +26,12 @@ Open VLMs such as Qwen3-VL-8B-Instruct are now used to code images for social-sc
 
 On the MuPNIT-ReID test split (51 players, ~95k crops), Qwen3-VL-8B was asked zero-shot whether two crops show the same player, answering _Yes_, _No_ or _Uncertain_.
 
-| Probe | "Same" answers | Notes |
-|---|---|---|
-| Same player, same game | 89.1% | 1,000 pairs |
-| Same player, different game | 67.1% | 1,000 pairs; 11.5% Uncertain |
-| Different players | 17.9% (false accept) | 1,000 pairs; 14.1% Uncertain |
-| Pairwise overall | 82.7% accuracy | Uncertain answers (9.7%) excluded |
+| Probe                       | "Same" answers       | Notes                             |
+| --------------------------- | -------------------- | --------------------------------- |
+| Same player, same game      | 89.1%                | 1,000 pairs                       |
+| Same player, different game | 67.1%                | 1,000 pairs; 11.5% Uncertain      |
+| Different players           | 17.9% (false accept) | 1,000 pairs; 14.1% Uncertain      |
+| Pairwise overall            | 82.7% accuracy       | Uncertain answers (9.7%) excluded |
 
 <div class="row mt-3">
   <div class="col-sm">

@@ -1,4 +1,4 @@
-{% assign latest = site.updates | sort: "date" | reverse %}
+{% assign latest = site.updates | sort: 'date' | reverse %}
 {% if latest.size > 0 %}
   <div class="post-grid post-grid-home">
     {% for item in latest limit: site.latest_posts.limit %}

@@ -7,11 +7,17 @@
     {% endif %}
   </a>
   <div class="project-card-body">
-    {% if project.venue %}<span class="chip chip-accent">{{ project.venue }}</span>{% endif %}
-    <h3 class="project-card-title"><a href="{{ project_url }}">{{ project.title }}</a></h3>
+    {% if project.venue -%}
+      <span class="chip chip-accent">{{ project.venue }}</span>
+    {%- endif %}
+    <h3 class="project-card-title">
+      <a href="{{ project_url }}">{{ project.title }}</a>
+    </h3>
     <p class="project-card-text">{{ project.description }}</p>
     <div class="project-tags">
-      {% for tag in project.tags limit: 3 %}<span class="tag">{{ tag }}</span>{% endfor %}
+      {% for tag in project.tags limit: 3 -%}
+        <span class="tag">{{ tag }}</span>
+      {%- endfor %}
     </div>
     <div class="project-card-foot">
       <div class="project-links">

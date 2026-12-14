@@ -12,8 +12,7 @@ permalink: /projects/statereid/
 
 <p class="lead">What should a re-identification system remember about a person, and can it tell which memory to trust right now?</p>
 
-> **Note.** This is an internal research project; the code and data are not public. This page shares the questions, findings (including negative ones) and directions.
-{: .block-tip }
+<blockquote class="block-tip"><p><strong>Note.</strong> This is an internal research project; the code and data are not public. This page shares the questions, findings (including negative ones) and directions.</p></blockquote>
 
 ## Motivation
 
@@ -28,14 +27,13 @@ If one memory wins everywhere, there is nothing to route. Every diagnostic was d
 ## Approach
 
 - **Identity-state retrieval.** A query ranks identities, each represented by a memory built from its history. The query's own outfit can be isolated ("seen") or removed ("unseen") from that memory, so the appearance condition is controlled exactly.
-- **Memories and evidence channels.** From naive (latest, mean, keep everything) through multi-prototype and per-outfit memories to ones that keep only what survives a person's outfit changes; later, individual evidence *channels* (body regions, dense features, whole-body, gait and face experts).
+- **Memories and evidence channels.** From naive (latest, mean, keep everything) through multi-prototype and per-outfit memories to ones that keep only what survives a person's outfit changes; later, individual evidence _channels_ (body regions, dense features, whole-body, gait and face experts).
 - **Benchmarks.** LTCC, PRCC, CCVID and MEVID (clothes-changing), an occlusion benchmark, and CHIRLA for a months-long horizon. We recovered chronologies the releases do not expose: MEVID capture dates and a one-year re-capture inside CCVID.
 - **Pre-registered go/no-go rules.** Learned components start at the best fixed baseline, are cross-fitted by identity, and carry bootstrap intervals over identities.
 
 ## Key findings
 
 **1. The heterogeneity is real and large.** The winning memory changes with the situation on **5 of 5** benchmarks. Picking the best evidence channel per query would be worth **18–24 rank-1 points** under a change of clothes.
-
 
 <div class="row mt-3">
   <div class="col-sm">
@@ -48,8 +46,7 @@ If one memory wins everywhere, there is nothing to route. Every diagnostic was d
 
 **3. No learned reader converted it into accuracy.** A router over summary statistics gained significantly on 0 of 12 settings; a gated reader over evidence channels on 2 of 12 (with 1 significant loss); an attention reader over the stored observations on 0 of 8.
 
-**4. Adding new experts made utility *predictable*, but it still did not convert.** A follow-up stage added whole-body, dense, gait and face experts, some able to abstain. Whether a channel would help became predictable (AUROC **0.83–0.96** on 7 of 9 settings; significant increment over baseline observables in **6 of 9**). Yet the learned combination beat the best single channel in **0 of 9** settings and was significantly *worse* in **5**. Mean headroom recovered was −0.39, against a pre-registered bar of +0.25.
-
+**4. Adding new experts made utility _predictable_, but it still did not convert.** A follow-up stage added whole-body, dense, gait and face experts, some able to abstain. Whether a channel would help became predictable (AUROC **0.83–0.96** on 7 of 9 settings; significant increment over baseline observables in **6 of 9**). Yet the learned combination beat the best single channel in **0 of 9** settings and was significantly _worse_ in **5**. Mean headroom recovered was −0.39, against a pre-registered bar of +0.25.
 
 <div class="row mt-3">
   <div class="col-sm">
@@ -65,8 +62,7 @@ If one memory wins everywhere, there is nothing to route. Every diagnostic was d
 </div>
 <div class="caption">Whether a channel will help on a query becomes predictable (high AUROC) as observables are added — yet acting on those predictions never beat the best single channel.</div>
 
-**5. Over long gaps, it is the clothes, not the calendar.** In CCVID, eight test identities were re-captured about a year later. Across that gap, a clothes-changing re-id model's rank-1 drops from **95.8%** within a session to **30.2%** (96 cross-year queries). For generic encoders, the same person a year later in new clothes looks about as similar as a *different* person. Whole-body structural evidence held up best: across the year it still ranked the right person first **62.5%** of the time, against **25.0%** for appearance. On CHIRLA it stayed roughly flat (0.42–0.58) over gaps of about six weeks to four months, while appearance channels sat below 0.25.
-
+**5. Over long gaps, it is the clothes, not the calendar.** In CCVID, eight test identities were re-captured about a year later. Across that gap, a clothes-changing re-id model's rank-1 drops from **95.8%** within a session to **30.2%** (96 cross-year queries). For generic encoders, the same person a year later in new clothes looks about as similar as a _different_ person. Whole-body structural evidence held up best: across the year it still ranked the right person first **62.5%** of the time, against **25.0%** for appearance. On CHIRLA it stayed roughly flat (0.42–0.58) over gaps of about six weeks to four months, while appearance channels sat below 0.25.
 
 <div class="row mt-3">
   <div class="col-sm">
@@ -76,6 +72,7 @@ If one memory wins everywhere, there is nothing to route. Every diagnostic was d
 <div class="caption">Mean same-person similarity on CCVID, split by same day vs. about a year apart and same vs. new outfit, across five encoders. For generic encoders, a year later in new clothes looks almost like a different person.</div>
 
 **6. Smaller, solid results.**
+
 - The best channel also depends on how many frames are pooled: on CCVID it switches to whole-body at the second frame, and eight frames are worth about 7.6 rank-1 points.
 - A benchmark's nominal span is not its identities' span: MEVID covers 72 days, but no same-identity pair is more than 8 days apart.
 - On detector-cropped surveillance video, silhouette shape and gait carry almost no identity signal even after pipeline fixes; on CCVID they clearly do.

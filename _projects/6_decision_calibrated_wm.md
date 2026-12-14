@@ -12,22 +12,21 @@ permalink: /projects/decision-calibrated-world-models/
 
 <p class="lead">Does a world model's uncertainty tell you when its errors will change a decision?</p>
 
-> **Note.** This is an internal research project; the code and data are not public. This page shares the questions, findings (including negative ones) and directions.
-{: .block-tip }
+<blockquote class="block-tip"><p><strong>Note.</strong> This is an internal research project; the code and data are not public. This page shares the questions, findings (including negative ones) and directions.</p></blockquote>
 
 ## Motivation
 
 A world model used for planning is wrong all the time, and most of that error does no harm. If every candidate action is mispredicted by about the same amount, the ranking holds and the planner still picks the right action. The harmful error is the rarer kind that swaps two candidates. So a model can score well on prediction error and still be a poor planner, and the reverse can also happen.
 
-Most work on calibrated uncertainty for world models calibrates against *prediction*: "how far off is the imagined next state or return?" This project asks the same question about *decisions*. The target is **decision regret**, the return given up by acting on the model's ranking instead of the true one:
+Most work on calibrated uncertainty for world models calibrates against _prediction_: "how far off is the imagined next state or return?" This project asks the same question about _decisions_. The target is **decision regret**, the return given up by acting on the model's ranking instead of the true one:
 
-> G = max_k R(a_k) − R(a_{argmax_k R̂(a_k)})
+$$G = \max_k R(a_k) - R\big(a_{\arg\max_k \hat{R}(a_k)}\big)$$
 
 The goal is to calibrate P(G > δ | uncertainty), not P(prediction error > δ | uncertainty). The project keeps three quantities apart throughout: prediction error, ranking error and decision regret. Every correlation reported names which of the three it was measured against.
 
 ## Approach
 
-- **Measured ground truth, not a proxy.** Simulators can be rewound. For each real environment state, the physics is snapshotted and a frozen Dreamer-style latent world model imagines the return of 32 candidate action sequences (horizon 15). The *same* sequences are then executed in the real simulator from the *same* restored state. Regret is therefore measured, not estimated.
+- **Measured ground truth, not a proxy.** Simulators can be rewound. For each real environment state, the physics is snapshotted and a frozen Dreamer-style latent world model imagines the return of 32 candidate action sequences (horizon 15). The _same_ sequences are then executed in the real simulator from the _same_ restored state. Regret is therefore measured, not estimated.
 - **Determinism is checked on every state.** For each state, one candidate is replayed twice, and its rewards, physics states and rendered frames must match bit for bit. On Meta-World this caught a subtle bug: the mocap body and the solver's warm start sit outside the usual physics-state vector and must be restored too.
 - **One frozen model.** A single competent checkpoint per task is trained and never updated. Any change in uncertainty therefore can't come from a change in the policy.
 - **An audit, then a method, then a closed loop**, each with a pass/fail gate written down before any results existed:
@@ -38,8 +37,7 @@ The goal is to calibrate P(G > δ | uncertainty), not P(prediction error > δ | 
 
 ## Key findings
 
-**The gap between prediction and decision is real.** The ensemble's disagreement about dynamics tracks prediction error at a rank correlation of about 0.65, yet says almost nothing about which candidate the planner should pick.  Across the audited signals, correlation with prediction error exceeds correlation with decision regret by about +0.31 on average, and by +0.47 for the worst signal. 
-
+**The gap between prediction and decision is real.** The ensemble's disagreement about dynamics tracks prediction error at a rank correlation of about 0.65, yet says almost nothing about which candidate the planner should pick. Across the audited signals, correlation with prediction error exceeds correlation with decision regret by about +0.31 on average, and by +0.47 for the worst signal.
 
 <div class="row mt-3">
   <div class="col-sm">
@@ -48,8 +46,7 @@ The goal is to calibrate P(G > δ | uncertainty), not P(prediction error > δ | 
 </div>
 <div class="caption">Each point is one uncertainty signal of the frozen world model. Almost all fall below the diagonal: they track prediction error more closely than decision regret. (Simple per-state averaging; states with a real decision only.)</div>
 
-**Ordering the candidates well is not the same as picking the winner.** On DMC Walker-walk, the frozen model's ranking of the 32 candidates has a rank correlation of 0.61 with the true ranking, yet its top choice is the true best only 5.7% of the time.  Prediction-based scores cannot see this gap. On states that involve a real decision, the model's pick has a median true rank of 8 out of 32 on Walker and 3 out of 32 on Meta-World Push.  The model clearly beats random choice: mean regret is 3.4 vs. 7.4 on Walker and 19.6 vs. 46.5 on Push. It is still far from the oracle, which has zero regret by definition. 
-
+**Ordering the candidates well is not the same as picking the winner.** On DMC Walker-walk, the frozen model's ranking of the 32 candidates has a rank correlation of 0.61 with the true ranking, yet its top choice is the true best only 5.7% of the time. Prediction-based scores cannot see this gap. On states that involve a real decision, the model's pick has a median true rank of 8 out of 32 on Walker and 3 out of 32 on Meta-World Push. The model clearly beats random choice: mean regret is 3.4 vs. 7.4 on Walker and 19.6 vs. 46.5 on Push. It is still far from the oracle, which has zero regret by definition.
 
 <div class="row mt-3">
   <div class="col-sm">
@@ -58,8 +55,7 @@ The goal is to calibrate P(G > δ | uncertainty), not P(prediction error > δ | 
 </div>
 <div class="caption">Where the model's chosen candidate really ranks among 32 (states with a real decision only). The ordering is reasonable (rank correlation ≈ 0.65–0.70), yet on Walker the top pick is the true best only 6.4% of the time.</div>
 
-**The method gate was not met.** Decision-risk heads fitted on the model's own signals reached AUROC 0.596, 0.635 and 0.690. All three are above chance and one beats every single signal on its task, but none reaches the pre-registered 0.75.  The closed-loop planning test tells the same story in terms of return. A planner given the *true* regret gains +44.2 return over the plain planner. The fitted head gains +11.3, and a standard sampling-variance penalty does better at +22.6. 
-
+**The method gate was not met.** Decision-risk heads fitted on the model's own signals reached AUROC 0.596, 0.635 and 0.690. All three are above chance and one beats every single signal on its task, but none reaches the pre-registered 0.75. The closed-loop planning test tells the same story in terms of return. A planner given the _true_ regret gains +44.2 return over the plain planner. The fitted head gains +11.3, and a standard sampling-variance penalty does better at +22.6.
 
 <div class="row mt-3">
   <div class="col-sm">
@@ -68,7 +64,7 @@ The goal is to calibrate P(G > δ | uncertainty), not P(prediction error > δ | 
 </div>
 <div class="caption">Left: fitted decision-risk heads fall short of the pre-registered 0.75 AUROC gate. Right: closed-loop planning gains over the plain planner.</div>
 
-**A reusable benchmark.** The released sets contain 1,000 Walker states (831 with a real decision) and 384 Meta-World Push states (235 with a real decision). Each state has 32 candidates with measured true returns, the frozen model's predictions and nine internal uncertainty signals.  Any method that can assign a value to an action sequence can be scored on them. Three scoring controls with known answers come with the sets: an oracle ranker must get zero regret, a random ranker must match the analytic bound, and an oracle risk score must reach AUROC 1.0. The third control caught an argument-order bug that had silently returned `nan` for every real signal. 
+**A reusable benchmark.** The released sets contain 1,000 Walker states (831 with a real decision) and 384 Meta-World Push states (235 with a real decision). Each state has 32 candidates with measured true returns, the frozen model's predictions and nine internal uncertainty signals. Any method that can assign a value to an action sequence can be scored on them. Three scoring controls with known answers come with the sets: an oracle ranker must get zero regret, a random ranker must match the analytic bound, and an oracle risk score must reach AUROC 1.0. The third control caught an argument-order bug that had silently returned `nan` for every real signal.
 
 ## What we learned
 

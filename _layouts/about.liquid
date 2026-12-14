@@ -16,19 +16,28 @@ layout: default
         {% endif %}
         <h1 class="hero-title">
           {% if site.title == 'blank' %}
-            {{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}
+            {{ site.first_name }}
+            {{ site.middle_name }}
+            {{ site.last_name }}
           {% else %}
-            <span class="gradient-text">{{ site.first_name }} {{ site.last_name }}</span>
+            <span class="gradient-text">
+              {{- site.first_name }}
+              {{ site.last_name -}}
+            </span>
             <span class="hero-cn">刘敏行</span>
           {% endif %}
         </h1>
         <p class="hero-sub">{{ page.subtitle }}</p>
-        {% if page.tagline %}<p class="hero-tagline">{{ page.tagline }}</p>{% endif %}
+        {% if page.tagline %}
+          <p class="hero-tagline">{{ page.tagline }}</p>
+        {% endif %}
         <div class="hero-actions">
           <a class="btn-pill btn-primary-pill" href="{{ '/publications/' | relative_url }}"><i class="fa-solid fa-book-open"></i> Publications</a>
           <a class="btn-pill" href="{{ '/cv/' | relative_url }}"><i class="fa-solid fa-id-card"></i> CV</a>
           {% if site.github_username %}
-            <a class="btn-pill" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+            <a class="btn-pill" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener"
+              ><i class="fa-brands fa-github"></i> GitHub</a
+            >
           {% endif %}
           {% if site.email %}
             <a class="btn-pill" href="mailto:{{ site.email | encode_email }}"><i class="fa-solid fa-envelope"></i> Email</a>
@@ -74,13 +83,15 @@ layout: default
           </div>
           <ul class="otw-roles">
             {% for role in page.open_to_work.roles %}
-              <li><i class="{{ role.icon }}"></i><span>{{ role.title }}</span></li>
+              <li>
+                <i class="{{ role.icon }}"></i><span>{{ role.title }}</span>
+              </li>
             {% endfor %}
           </ul>
           <div class="otw-actions">
             <a class="btn-pill btn-primary-pill" href="mailto:{{ site.email | encode_email }}"
-              ><i class="fa-solid fa-paper-plane"></i> {{ page.open_to_work.cta_text | default: 'Get in touch' }}</a
-            >
+              ><i class="fa-solid fa-paper-plane"></i> {{ page.open_to_work.cta_text | default: 'Get in touch' -}}
+            </a>
             <a class="btn-pill" href="{{ '/cv/' | relative_url }}"><i class="fa-solid fa-id-card"></i> View CV</a>
             {% if site.linkedin_username %}
               <a class="btn-pill" href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener"

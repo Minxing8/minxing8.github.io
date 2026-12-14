@@ -1,7 +1,7 @@
 <table class="table table-cv table-sm table-borderless table-responsive table-cv-map">
   {% assign skip_basics = 'image' | split: ',' %}
   {% for content in data[1] %}
-    {% if content[1] == "" or skip_basics contains content[0] %}
+    {% if content[1] == '' or skip_basics contains content[0] %}
       {% continue %}
     {% endif %}
 
@@ -27,7 +27,9 @@
         {% elsif content[0] == 'location' %}
           {% assign location = content[1] %}
           {% assign loc_parts = '' | split: '' %}
-          {% for part in location %}{% if part[1] != '' %}{% assign loc_parts = loc_parts | push: part[1] %}{% endif %}{% endfor %}
+          {% for part in location -%}
+            {%- if part[1] != '' %}{% assign loc_parts = loc_parts | push: part[1] %}{% endif -%}
+          {%- endfor %}
           <p>{{ loc_parts | join: ', ' }}</p>
         {% else %}
           {{ content[1] }}

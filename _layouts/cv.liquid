@@ -84,7 +84,16 @@ layout: default
           <a class="anchor" id="{{ data[0] }}"></a>
           <div class="card mt-3 p-3">
             <h3 class="card-title font-weight-medium">
-              {% case data[0] %}{% when 'work' %}Experience{% when 'activities' %}Research visits &amp; events{% when 'basics' %}Profile{% else %}{{ data[0] | capitalize }}{% endcase %}
+              {% case data[0] -%}
+                {%- when 'work' -%}
+                  Experience
+                {%- when 'activities' -%}
+                  Research visits &amp; events
+                {%- when 'basics' -%}
+                  Profile
+                {%- else -%}
+                  {{- data[0] | capitalize -}}
+              {%- endcase %}
             </h3>
             <div>
               {% case data[0] %}

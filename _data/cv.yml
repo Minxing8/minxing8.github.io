@@ -62,8 +62,8 @@
   type: time_table
   contents:
     - title: TBA
-      year: 
-      description: 
+      year:
+      description:
 
 - title: Honors and Awards
   type: time_table
@@ -87,7 +87,7 @@
       items:
         - Object detection, identification and tracking.
         - Video captioning.
-        - Video Systhesis. 
+        - Video Systhesis.
 
 - title: Other Interests
   type: list

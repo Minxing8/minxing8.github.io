@@ -8,6 +8,7 @@ nav_order: 3
 ---
 
 {% assign posts = site.updates | sort: "date" | reverse %}
+
 <div class="post-grid">
   {% for item in posts %}
     {% include post_card.liquid item=item %}

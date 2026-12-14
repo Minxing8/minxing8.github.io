@@ -7,11 +7,17 @@
   </a>
   <div class="post-card-body">
     <time class="meta-date" datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%b %d, %Y' }}</time>
-    <h3 class="post-card-title"><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h3>
-    {% if item.description %}<p class="post-card-text">{{ item.description }}</p>{% endif %}
+    <h3 class="post-card-title">
+      <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+    </h3>
+    {% if item.description %}
+      <p class="post-card-text">{{ item.description }}</p>
+    {% endif %}
     {% if item.tags %}
       <div class="project-tags">
-        {% for tag in item.tags limit: 3 %}<span class="tag">{{ tag }}</span>{% endfor %}
+        {% for tag in item.tags limit: 3 -%}
+          <span class="tag">{{ tag }}</span>
+        {%- endfor %}
       </div>
     {% endif %}
   </div>
