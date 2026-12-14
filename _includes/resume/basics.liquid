@@ -26,13 +26,9 @@
           </ul>
         {% elsif content[0] == 'location' %}
           {% assign location = content[1] %}
-          <p>
-            {{ location.address }},
-            {{ location.city }},
-            {{ location.region }},
-            {{ location.postalCode }},
-            {{ location.countryCode }}
-          </p>
+          {% assign loc_parts = '' | split: '' %}
+          {% for part in location %}{% if part[1] != '' %}{% assign loc_parts = loc_parts | push: part[1] %}{% endif %}{% endfor %}
+          <p>{{ loc_parts | join: ', ' }}</p>
         {% else %}
           {{ content[1] }}
         {% endif %}

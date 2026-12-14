@@ -1,76 +1,138 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
+<div class="post home">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="blob blob-1"></span>
+      <span class="blob blob-2"></span>
+      <span class="blob blob-3"></span>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-text">
+        {% if page.open_to_work.enabled %}
+          <a class="status-pill" href="#open-to-work"><span class="pulse-dot"></span>{{ page.open_to_work.headline }}</a>
+        {% endif %}
+        <h1 class="hero-title">
+          {% if site.title == 'blank' %}
+            {{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}
+          {% else %}
+            <span class="gradient-text">{{ site.first_name }} {{ site.last_name }}</span>
+            <span class="hero-cn">刘敏行</span>
+          {% endif %}
+        </h1>
+        <p class="hero-sub">{{ page.subtitle }}</p>
+        {% if page.tagline %}<p class="hero-tagline">{{ page.tagline }}</p>{% endif %}
+        <div class="hero-actions">
+          <a class="btn-pill btn-primary-pill" href="{{ '/publications/' | relative_url }}"><i class="fa-solid fa-book-open"></i> Publications</a>
+          <a class="btn-pill" href="{{ '/cv/' | relative_url }}"><i class="fa-solid fa-id-card"></i> CV</a>
+          {% if site.github_username %}
+            <a class="btn-pill" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> GitHub</a>
+          {% endif %}
+          {% if site.email %}
+            <a class="btn-pill" href="mailto:{{ site.email | encode_email }}"><i class="fa-solid fa-envelope"></i> Email</a>
+          {% endif %}
+        </div>
+      </div>
+      {% if page.profile.image %}
+        <div class="hero-photo">
+          <div class="photo-ring">
+            {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+            {%
+              include figure.liquid loading="eager" path=profile_image_path class="img-fluid hero-img" sizes="(min-width: 768px) 320px, 70vw" alt="Portrait of Minxing Liu"
+              cache_bust=true
+            %}
+          </div>
+        </div>
       {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
+    </div>
+    {% if page.research_interests %}
+      <ul class="chip-row" aria-label="Research interests">
+        {% for interest in page.research_interests %}
+          <li class="chip" style="--i: {{ forloop.index }}">{{ interest }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </section>
 
   <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
-    {% endif %}
+    <!-- Bio -->
+    <section class="home-section reveal">
+      <h2 class="section-title">About</h2>
+      <div class="bio">{{ content }}</div>
+    </section>
 
-    <div class="clearfix">{{ content }}</div>
+    <!-- Open to work -->
+    {% if page.open_to_work.enabled %}
+      <section class="home-section reveal" id="open-to-work">
+        <div class="otw-card">
+          <div class="otw-head">
+            <span class="status-pill status-pill-static"><span class="pulse-dot"></span>Available</span>
+            <h2 class="otw-title">{{ page.open_to_work.headline }}</h2>
+            <p class="otw-text">{{ page.open_to_work.text }}</p>
+          </div>
+          <ul class="otw-roles">
+            {% for role in page.open_to_work.roles %}
+              <li><i class="{{ role.icon }}"></i><span>{{ role.title }}</span></li>
+            {% endfor %}
+          </ul>
+          <div class="otw-actions">
+            <a class="btn-pill btn-primary-pill" href="mailto:{{ site.email | encode_email }}"
+              ><i class="fa-solid fa-paper-plane"></i> {{ page.open_to_work.cta_text | default: 'Get in touch' }}</a
+            >
+            <a class="btn-pill" href="{{ '/cv/' | relative_url }}"><i class="fa-solid fa-id-card"></i> View CV</a>
+            {% if site.linkedin_username %}
+              <a class="btn-pill" href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener"
+                ><i class="fa-brands fa-linkedin"></i> LinkedIn</a
+              >
+            {% endif %}
+          </div>
+        </div>
+      </section>
+    {% endif %}
 
     <!-- News -->
     {% if page.news and site.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
-      </h2>
-      {% include news.liquid limit=true %}
+      <section class="home-section reveal">
+        <div class="section-head-row">
+          <h2 class="section-title">News</h2>
+          <a class="section-link" href="{{ '/news/' | relative_url }}">All news <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        {% include news.liquid limit=true %}
+      </section>
     {% endif %}
 
-    <!-- Latest posts -->
+    <!-- Latest posts (the `_updates` collection, NOT the blog) -->
     {% if site.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">Latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
+      <section class="home-section reveal">
+        <div class="section-head-row">
+          <h2 class="section-title">Latest posts</h2>
+          <a class="section-link" href="{{ '/posts/' | relative_url }}">All posts <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        {% include latest_posts.liquid %}
+      </section>
     {% endif %}
 
     <!-- Selected papers -->
     {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Selected publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
+      <section class="home-section reveal">
+        <div class="section-head-row">
+          <h2 class="section-title">Selected publications</h2>
+          <a class="section-link" href="{{ '/publications/' | relative_url }}">All publications <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        {% include selected_papers.liquid %}
+      </section>
     {% endif %}
 
     <!-- Social -->
     {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
+      <section class="home-section reveal">
+        <div class="social">
+          <div class="contact-icons">{% include social.liquid %}</div>
+          <div class="contact-note">{{ site.contact_note }}</div>
+        </div>
+      </section>
     {% endif %}
 
     {% if site.newsletter.enabled and site.footer_fixed %}

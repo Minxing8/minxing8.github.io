@@ -2,64 +2,33 @@
 layout: page
 title: Projects
 permalink: /projects/
-description: A growing collection of your cool projects. To be continued...
+description: Code from our published papers, and research experiments I find interesting — including the ones that didn't work.
 nav: true
-nav_order: 3
-display_categories: [work, fun]
+nav_order: 2
+display_categories: [published, experiments]
 horizontal: false
 ---
 
-<!-- pages/projects.md -->
+{% assign category_titles = "published:Published work|experiments:Research experiments" | split: "|" %}
+{% assign category_blurbs = "published:Papers with open-source code and models.|experiments:Pre-registered studies and tooling. Code and data stay private; findings, figures and future directions are shared here — negative results included." | split: "|" %}
+
 <div class="projects">
-{% if site.enable_project_categories and page.display_categories %}
-  <!-- Display categorized projects -->
-  {% for category in page.display_categories %}
-  <a id="{{ category }}" href=".#{{ category }}">
-    <h2 class="category">{{ category }}</h2>
-  </a>
-  {% assign categorized_projects = site.projects | where: "category", category %}
-  {% assign sorted_projects = categorized_projects | sort: "importance" %}
-  <!-- Generate cards for each project -->
-  {% if page.horizontal %}
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
+{% for category in page.display_categories %}
+  {% assign heading = category %}
+  {% assign blurb = "" %}
+  {% for t in category_titles %}{% assign kv = t | split: ":" %}{% if kv[0] == category %}{% assign heading = kv[1] %}{% endif %}{% endfor %}
+  {% for t in category_blurbs %}{% assign kv = t | split: ":" %}{% if kv[0] == category %}{% assign blurb = kv[1] %}{% endif %}{% endfor %}
+  <section class="project-section reveal" id="{{ category }}">
+    <div class="section-head">
+      <h2 class="section-title">{{ heading }}</h2>
+      <p class="section-sub">{{ blurb }}</p>
     </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-  {% endif %}
-  {% endfor %}
-
-{% else %}
-
-<!-- Display projects without categories -->
-
-{% assign sorted_projects = site.projects | sort: "importance" %}
-
-  <!-- Generate cards for each project -->
-
-{% if page.horizontal %}
-
-  <div class="container">
-    <div class="row row-cols-1 row-cols-md-2">
-    {% for project in sorted_projects %}
-      {% include projects_horizontal.liquid %}
-    {% endfor %}
+    {% assign categorized_projects = site.projects | where: "category", category | sort: "importance" %}
+    <div class="project-grid">
+      {% for project in categorized_projects %}
+        {% include projects.liquid %}
+      {% endfor %}
     </div>
-  </div>
-  {% else %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-  {% endif %}
-{% endif %}
+  </section>
+{% endfor %}
 </div>
