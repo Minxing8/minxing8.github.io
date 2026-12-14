@@ -135,6 +135,7 @@ blog_name: 朝花夕拾 (Old Stories Retold) # blog_name will be displayed in yo
 blog_description: Random thoughts
 permalink: /blog/:year/:title/
 lsi: false # produce an index for related posts
+future: true # also publish items dated in the future (e.g. a post for an upcoming event)
 
 # Pagination
 pagination:
@@ -188,16 +189,21 @@ newsletter:
 # Collections
 # -----------------------------------------------------------------------------
 
+# All written content lives in content/ (see README.md):
+#   content/_news/       News      one-line items on the homepage
+#   content/_updates/    Posts     activities with photos; homepage "Latest posts"
+#   content/_posts/      Blog      personal essays (not on the homepage)
+#   content/_projects/   Projects
+#   content/_bibliography/papers.bib   Publications
+collections_dir: content
 collections:
   news:
-    defaults:
-      layout: post
     output: true
     permalink: /:collection/:title/
   projects:
     output: true
     permalink: /:collection/:title/
-  updates: # "Posts" in the navbar: activities, talks, visits, paper news. Shown on the homepage.
+  updates:
     output: true
     permalink: /posts/:year/:title/
 
@@ -232,25 +238,17 @@ kramdown:
 # Includes & excludes
 include: ["_pages"]
 exclude:
-  - bin/
-  - CONTRIBUTING.md
-  - CUSTOMIZE.md
-  - Dockerfile
-  - docker-compose.yml
-  - docker-compose-slim.yml
-  - FAQ.md
   - Gemfile
   - Gemfile.lock
-  - INSTALL.md
   - LICENSE
-  - lighthouse_results/
   - package.json
   - package-lock.json
-  - _pages/about_einstein.md
+  - node_modules/
   - purgecss.config.js
   - README.md
-  - readme_preview/
   - vendor
+  - templates/
+  - scripts/
   - materials/
   - .claude/
 keep_files:
@@ -284,10 +282,27 @@ defaults:
       sitemap: false
   - scope:
       path: ""
+      type: "news"
+    values:
+      layout: post
+      inline: true
+      related_posts: false
+  - scope:
+      path: ""
       type: "updates"
     values:
       layout: post
       related_posts: false
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: page
 
 sass:
   style: compressed
@@ -330,7 +345,7 @@ scholar:
   style: apa
   locale: en
 
-  source: /_bibliography/
+  source: /content/_bibliography/
   bibliography: papers.bib
   bibliography_template: bib
   # Note: if you have latex math in your bibtex, the latex filter
@@ -643,9 +658,8 @@ third_party_libraries:
 # Get external JSON data
 # -----------------------------------------------------------------------------
 
-jekyll_get_json:
-  - data: resume
-    json: assets/json/resume.json # it can also be an url
+# CV data is read directly from _data/resume.json.
+jekyll_get_json: []
 jsonresume:
   - basics
   - work

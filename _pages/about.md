@@ -7,7 +7,7 @@ tagline: I study what visual AI systems learn, reveal and remember, and how to k
 
 profile:
   align: right
-  image: minxing.jpg
+  image: profile/minxing.jpg
   image_circular: false
 
 research_interests:
