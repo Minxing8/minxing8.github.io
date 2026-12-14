@@ -63,6 +63,6 @@ Two alternatives did worse or covered little:
 
 - Calibrate the confidence scores against human labels, and report per-dimension human–model agreement before full-scale annotation.
 - Combine cues for identity association: visual pairwise verification, OCR as a high-precision anchor, and abstention as a deferral signal.
-- Light supervised fine-tuning to test whether a small amount of labelled data removes the reliance on outfit.
+- Light supervised fine-tuning to test whether a small amount of labeled data removes the reliance on outfit.
 
 **Code:** [github.com/Minxing8/qwen3vl-vqa](https://github.com/Minxing8/qwen3vl-vqa/tree/local) (branch `local`) · built on [QwenLM/Qwen3-VL](https://github.com/QwenLM/Qwen3-VL)

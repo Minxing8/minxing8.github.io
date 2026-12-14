@@ -12,7 +12,7 @@ permalink: /projects/uv-reid/
 related_publications: false
 ---
 
-<p class="lead">Can learning to <em>reconstruct</em> a person in a canonical body space teach a model to <em>recognise</em> them under clothing changes, partial views and new cameras?</p>
+<p class="lead">Can learning to <em>reconstruct</em> a person in a canonical body space teach a model to <em>recognize</em> them under clothing changes, partial views and new cameras?</p>
 
 **Paper:** _UV-ReID: Canonical Texture Pretraining for Robust Person Re-Identification_ — Karol Wojtulewicz\*, **Minxing Liu**\*, Josef Bengtson, Niklas Carlsson. IEEE/CVF WACV 2027 (Algorithms Track). \*Equal contribution.
 [Code](https://github.com/Minxing8/UV-ReID) · [Checkpoints](https://huggingface.co/Nikoaijoint/UV-ReID)
@@ -22,13 +22,13 @@ related_publications: false
     {% include figure.liquid loading="eager" path="assets/img/projects/uvreid/fig1_overview.png" title="UV-ReID overview" class="img-fluid rounded z-depth-1" zoomable=true %}
   </div>
 </div>
-<div class="caption">Overview: a lightweight UV-aligned transformer maps frozen DINOv2 features onto a 32×32 canonical grid that follows the UV parameterisation of the human body.</div>
+<div class="caption">Overview: a lightweight UV-aligned transformer maps frozen DINOv2 features onto a 32×32 canonical grid that follows the UV parameterization of the human body.</div>
 
 ## The idea
 
 Large self-supervised models such as DINOv2 give excellent generic features, but person re-identification (ReID) breaks them in exactly the cases that matter: people change clothes, are seen partially, strike unusual poses, or are captured from drones instead of street cameras.
 
-UV-ReID uses **human UV-texture reconstruction as label-free pretraining**. Trained on synthetic multi-view humans, a small (11M-parameter) UV-aligned transformer learns to organise DINOv2 features into **pose-normalised, body-surface-aligned descriptors**. At inference the texture decoder is thrown away — no SMPL fitting, no pose estimation, no body-part inputs, just the image.
+UV-ReID uses **human UV-texture reconstruction as label-free pretraining**. Trained on synthetic multi-view humans, a small (11M-parameter) UV-aligned transformer learns to organize DINOv2 features into **pose-normalized, body-surface-aligned descriptors**. At inference the texture decoder is thrown away — no SMPL fitting, no pose estimation, no body-part inputs, just the image.
 
 <div class="row mt-3">
   <div class="col-sm">
@@ -51,12 +51,12 @@ UV-ReID uses **human UV-texture reconstruction as label-free pretraining**. Trai
 
 ## Takeaways
 
-- Across **cloth-changing, video, sports and UAV / cross-platform** benchmarks, UV-ReID is competitive with specialised methods and reaches state-of-the-art results in several settings, while training only an 11M-parameter module on top of frozen DINOv2.
+- Across **cloth-changing, video, sports and UAV / cross-platform** benchmarks, UV-ReID is competitive with specialized methods and reaches state-of-the-art results in several settings, while training only an 11M-parameter module on top of frozen DINOv2.
 - Ablations show that canonical texture pretraining, UV spatial structure and multi-view supervision **each** strengthen the representation.
 - Cross-dataset transfer shows the descriptor is not tied to a single benchmark protocol — reconstruction in a canonical body space is a transferable pretraining signal for ReID.
 
 ## Where this could go next
 
 - Scaling the synthetic pretraining data and the backbone, and testing whether the same canonical space helps tracking and retrieval beyond ReID.
-- Using the decodable UV space for interpretability: visualising _which_ body regions an identity match relies on.
+- Using the decodable UV space for interpretability: visualizing _which_ body regions an identity match relies on.
 - Combining canonical appearance with temporal cues (gait, motion) for long-horizon identity.

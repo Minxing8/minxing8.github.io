@@ -30,7 +30,7 @@ Rapid motion, occlusions, substitutions and kit changes make identity-consistent
 ## What we did
 
 - **MuPNIT** — a multi-perspective benchmark for tracking and re-identification of basketball players, which explicitly captures appearance shifts across games, teams and jerseys, plus the derived **MuPNIT-ReID** sets.
-- **Global ID Fusion (GIF)** — a modular tracking-with-identification framework with three parts: a frame-by-frame **tracking module**, an **ID module** that matches detections against a global identity gallery, and a **global linking module** that re-associates fragmented tracklets through those global IDs. Because identities come from a gallery, GIF can also recognise **unseen players zero-shot**.
+- **Global ID Fusion (GIF)** — a modular tracking-with-identification framework with three parts: a frame-by-frame **tracking module**, an **ID module** that matches detections against a global identity gallery, and a **global linking module** that re-associates fragmented tracklets through those global IDs. Because identities come from a gallery, GIF can also recognize **unseen players zero-shot**.
 - **Five Global-ID metrics** that expose trade-offs in identity stability that HOTA/IDF1 alone do not show.
 
 ## Results

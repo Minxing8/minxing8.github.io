@@ -25,7 +25,7 @@ related_publications: false
 
 ## Privacy chains
 
-We introduce **privacy chains**: structured narratives that emerge when an adversary aggregates VLM outputs across many images. Using an off-the-shelf orchestration framework (LangChain), identity-linked answers obtained with both benign and targeted prompts can be compiled into detailed timelines of a person's private behaviour — even when each individual answer looks innocuous.
+We introduce **privacy chains**: structured narratives that emerge when an adversary aggregates VLM outputs across many images. Using an off-the-shelf orchestration framework (LangChain), identity-linked answers obtained with both benign and targeted prompts can be compiled into detailed timelines of a person's private behavior — even when each individual answer looks innocuous.
 
 ## Measuring the leakage
 
@@ -39,4 +39,4 @@ We built a privacy-leakage pipeline in a visual question answering setting and e
 
 - Black-box and transferable protection that does not need access to the model's weights.
 - Defending against agentic pipelines that combine VLMs with search and memory.
-- Standardised benchmarks for compositional (multi-image, multi-turn) privacy leakage.
+- Standardized benchmarks for compositional (multi-image, multi-turn) privacy leakage.

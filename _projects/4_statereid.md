@@ -53,7 +53,7 @@ If one memory wins everywhere, there is nothing to route. Every diagnostic was d
     {% include figure.liquid loading="lazy" path="assets/img/projects/statereid/headroom_vs_learned_choice.png" class="img-fluid rounded z-depth-1" zoomable=true %}
   </div>
 </div>
-<div class="caption">Per benchmark and condition: the best single evidence channel, a learned utility-based choice, and the per-query oracle. The grey bar is headroom that no learned choice recovered.</div>
+<div class="caption">Per benchmark and condition: the best single evidence channel, a learned utility-based choice, and the per-query oracle. The gray bar is headroom that no learned choice recovered.</div>
 
 <div class="row mt-3">
   <div class="col-sm">
@@ -82,11 +82,11 @@ If one memory wins everywhere, there is nothing to route. Every diagnostic was d
 - **Phenomenon yes, method no.** Situations really do prefer different identity evidence, and the ceiling is large; but nothing we built could tell, from deployable observations, which evidence to trust well enough to beat the best single channel.
 - **Predictability is not usefulness.** A predictor that scores 0.9 AUROC on "will this channel help?" can still lose accuracy when it acts on those predictions. Much of the signal restates the observable score margin, which a fixed channel already exploits; we gate on retrieval gain, not prediction scores.
 - **Making it safe is not making it useful.** A confidence gate on an accumulated identity belief removed about 99% of the harm. It did not turn the belief into a gain.
-- **Audit the benchmark before the model.** A hidden one-year split in CCVID and the 8-day ceiling inside MEVID came from data forensics, not modelling.
+- **Audit the benchmark before the model.** A hidden one-year split in CCVID and the 8-day ceiling inside MEVID came from data forensics, not modeling.
 
 ## Future directions
 
-- **Longer horizons on more people**, to measure decay rates rather than orderings; a dozen re-captured identities establish the effect but cannot characterise it.
+- **Longer horizons on more people**, to measure decay rates rather than orderings; a dozen re-captured identities establish the effect but cannot characterize it.
 - **Training structural channels in-domain**, for example gait on surveillance video, to separate "no signal in the data" from domain gap and segmentation quality.
 - **New information, not new estimators.** The negative rules out a class of routers over these observables; progress likely needs new evidence (temporal context, multi-view geometry, explicit appearance-change cues), not a bigger model over the same inputs.
 
