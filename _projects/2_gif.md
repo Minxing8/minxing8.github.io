@@ -14,7 +14,7 @@ related_publications: false
 
 <p class="lead">Broadcast sports video cuts between cameras every few seconds. How do you keep track of <em>who</em> each player is — across cuts, substitutions and even jersey changes?</p>
 
-**Paper:** _Advancing Player Identification and Tracking with Global ID Fusion (GIF)_ — Karol Wojtulewicz, **Minxing Liu**, Niklas Carlsson. IEEE/CVF WACV 2026, pp. 7269–7280 (oral).
+**Paper:** _Advancing Player Identification and Tracking with Global ID Fusion (GIF)_ — Karol Wojtulewicz\*, **Minxing Liu**\*, Niklas Carlsson. IEEE/CVF WACV 2026, pp. 7269–7280 (oral). \*Equal contribution.
 [Paper](https://openaccess.thecvf.com/content/WACV2026/html/Wojtulewicz_Advancing_Player_Identification_and_Tracking_with_Global_ID_Fusion_GIF_WACV_2026_paper.html) · [Supplementary](https://openaccess.thecvf.com/content/WACV2026/supplemental/Wojtulewicz_Advancing_Player_Identification_WACV_2026_supplemental.pdf) · [Slides](https://wacv.thecvf.com/media/wacv-2026/Slides/304.pdf) · [Code](https://github.com/Wojak27/GIF)
 
 <div class="row mt-3">

@@ -114,7 +114,7 @@
       "publisher": "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV 2026) — Oral",
       "releaseDate": "2026-03",
       "url": "https://openaccess.thecvf.com/content/WACV2026/html/Wojtulewicz_Advancing_Player_Identification_and_Tracking_with_Global_ID_Fusion_GIF_WACV_2026_paper.html",
-      "summary": "K. Wojtulewicz, M. Liu, N. Carlsson"
+      "summary": "K. Wojtulewicz*, M. Liu*, N. Carlsson (*equal contribution)"
     },
     {
       "name": "From Privacy Chains to ChainShield: Structured Privacy Risks and Defense in Vision-Language Models",
